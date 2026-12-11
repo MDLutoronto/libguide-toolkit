@@ -39,6 +39,15 @@ The script is only needed on pages with accordions.
 3. Open a pull request into `main` and merge it.
 4. Deploy it to `stable` (see below).
 
+## Checks
+
+The **Validate** workflow runs on every pull request and every push to `main`:
+
+- **JavaScript:** `node --check` catches syntax errors in `js/*.js`.
+- **CSS:** [Stylelint](https://stylelint.io/) catches syntax errors, unknown properties, invalid values, invalid hex colours, empty blocks and duplicate properties or selectors. The rules are in `.stylelintrc.json`.
+
+Only deploy a commit whose checks passed. To run the CSS check locally (Node 24.15 or newer): `npx stylelint@18 "css/**/*.css"`.
+
 ## Previewing a change
 
 GitHub Pages only publishes `stable`, so preview a branch through [jsDelivr](https://www.jsdelivr.com/) using its commit ID:
