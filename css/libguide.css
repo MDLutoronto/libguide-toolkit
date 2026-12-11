@@ -285,6 +285,8 @@ h2 {
 }
 
 h2:hover .heading-anchor,
+h3:hover .heading-anchor,
+h4:hover .heading-anchor,
 .heading-anchor:focus {
     opacity: 1;
 }
