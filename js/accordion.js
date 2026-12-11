@@ -17,4 +17,16 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // Open the accordion named in the URL, e.g. a link to #when-is-a-doi-assigned
+    function openFromHash() {
+        const accordion = document.getElementById(location.hash.slice(1));
+        if (!accordion || !accordion.classList.contains('accordion')) return;
+        accordion.classList.add('open');
+        const header = accordion.querySelector('.accordion-header');
+        if (header) header.setAttribute('aria-expanded', 'true');
+    }
+
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
 });

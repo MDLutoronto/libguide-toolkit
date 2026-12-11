@@ -207,6 +207,18 @@ body {
     background-color: #e8ecf0;
 }
 
+/* Header row that holds an accordion button and its direct link */
+.accordion-heading {
+    display: flex;
+    align-items: center;
+    background-color: #f2f4f7;
+}
+
+.accordion-heading .heading-anchor {
+    margin-left: 0;
+    padding: 0 15px;
+}
+
 .accordion-header h3 {
     margin: 0;
     font-weight: bold;
@@ -287,6 +299,7 @@ h2 {
 h2:hover .heading-anchor,
 h3:hover .heading-anchor,
 h4:hover .heading-anchor,
+.accordion-heading:hover .heading-anchor,
 .heading-anchor:focus {
     opacity: 1;
 }
