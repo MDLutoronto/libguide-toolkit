@@ -7,6 +7,7 @@ Reusable elements in LibGuides: shared CSS and JavaScript, served from GitHub Pa
 |---|---|
 | `css/libguide.css` | Shared styles: buttons, resource items, accordions, headings and heading anchor links |
 | `js/accordion.js` | Opens and closes `.accordion` sections when their `.accordion-header` is clicked |
+| `.nojekyll` | Tells GitHub Pages to publish the files as they are, without a Jekyll build. Keep it. |
 
 ## Using them in a LibGuide
 
@@ -19,6 +20,70 @@ Paste these into the guide's custom JS/CSS (once per guide), or at the top of a 
 
 The script is only needed on pages with accordions.
 
-## Updating
+## Branches
 
-Changes pushed to `main` go live on every guide that links these files, usually within about 10 minutes (GitHub Pages caching).
+| Branch | Purpose |
+|---|---|
+| `main` | Development. Open pull requests against `main`. Nothing on `main` is live. |
+| `stable` | Live. GitHub Pages publishes this branch, so every guide that links these files uses it. |
+
+`stable` is protected by two repository rulesets (**Settings → Rules → Rulesets**):
+
+- Only repository admins and maintainers can push to it.
+- Nobody can force-push to it or delete it, admins included.
+
+## Making a change
+
+1. Create a branch from `main` and make your change.
+2. Preview it (see below).
+3. Open a pull request into `main` and merge it.
+4. Deploy it to `stable` (see below).
+
+## Previewing a change
+
+GitHub Pages only publishes `stable`, so preview a branch through [jsDelivr](https://www.jsdelivr.com/) using its commit ID:
+
+```bash
+git push origin my-branch
+git rev-parse HEAD        # copy the commit ID
+```
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MDLutoronto/libguide-toolkit@COMMIT-ID/css/libguide.css">
+```
+
+Add that link to an unpublished LibGuides test page. If the page also loads the live stylesheet, put the preview link after it so its rules win.
+
+Use the commit ID, not the branch name. jsDelivr caches branch URLs for up to 12 hours and browsers keep them for up to 7 days, so a branch URL can show old files. A commit URL is new for every commit.
+
+For quick tweaks without pushing anything, use your browser's DevTools on the live guide. In Chrome or Edge, **Sources → Overrides** lets you replace `libguide.css` with a local copy that only you see.
+
+## Deploying
+
+From an up-to-date `main`:
+
+```bash
+git switch main
+git pull
+git push origin main:stable
+```
+
+The push only succeeds if `stable` can move forward to `main` without losing commits.
+
+- GitHub Pages rebuilds in under a minute. Check the build in the **Actions** tab, or with `gh run list -R MDLutoronto/libguide-toolkit -L 1`.
+- Browsers and GitHub's CDN can keep the old files for up to 10 minutes. Hard-refresh the guide (Ctrl+Shift+R) to see your change sooner.
+- Optionally, tag the release so you can find it later: `git tag v1.1.0 && git push origin v1.1.0`.
+
+## Rolling back
+
+Revert the bad commit on `main`, then deploy again:
+
+```bash
+git switch main
+git pull
+git revert COMMIT-ID
+git push origin main
+git push origin main:stable
+```
+
+Force-pushing `stable` back to an older commit is blocked, so always roll back with a revert.
