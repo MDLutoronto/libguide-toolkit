@@ -207,15 +207,17 @@ body {
     background-color: #e8ecf0;
 }
 
-/* Accordion header row: question, direct link, then +/- at the far right.
+/* Accordion header row: question with its # link, then the +/- button.
    The button's ::after covers the whole row, so a click anywhere on it toggles. */
 .accordion-heading {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-right: 20px;
+    padding-left: 20px;
     background-color: #f2f4f7;
+    color: #1e3765;
+    font-size: 16px;
+    font-weight: bold;
     transition: background-color 0.2s ease;
 }
 
@@ -223,9 +225,13 @@ body {
     background-color: #e8ecf0;
 }
 
+.accordion-title {
+    flex: 1;
+    padding: 15px 0;
+}
+
 .accordion-heading .accordion-header {
     width: auto;
-    padding-right: 0;
     background-color: transparent;
 }
 
@@ -247,12 +253,6 @@ body {
 .accordion-heading .heading-anchor {
     position: relative;
     z-index: 1;
-    margin-left: 0;
-}
-
-.accordion-heading .accordion-icon {
-    margin-left: auto;
-    color: #1e3765;
 }
 
 .accordion-header h3 {
