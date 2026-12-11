@@ -207,16 +207,52 @@ body {
     background-color: #e8ecf0;
 }
 
-/* Header row that holds an accordion button and its direct link */
+/* Accordion header row: question, direct link, then +/- at the far right.
+   The button's ::after covers the whole row, so a click anywhere on it toggles. */
 .accordion-heading {
+    position: relative;
     display: flex;
     align-items: center;
+    gap: 8px;
+    padding-right: 20px;
     background-color: #f2f4f7;
+    transition: background-color 0.2s ease;
+}
+
+.accordion-heading:hover {
+    background-color: #e8ecf0;
+}
+
+.accordion-heading .accordion-header {
+    width: auto;
+    padding-right: 0;
+    background-color: transparent;
+}
+
+.accordion-heading .accordion-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.accordion-heading .accordion-header:focus-visible {
+    outline: none;
+}
+
+.accordion-heading .accordion-header:focus-visible::after {
+    outline: 2px solid #007fa3;
+    outline-offset: -2px;
 }
 
 .accordion-heading .heading-anchor {
+    position: relative;
+    z-index: 1;
     margin-left: 0;
-    padding: 0 15px;
+}
+
+.accordion-heading .accordion-icon {
+    margin-left: auto;
+    color: #1e3765;
 }
 
 .accordion-header h3 {
