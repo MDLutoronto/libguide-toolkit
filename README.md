@@ -6,6 +6,12 @@ Reusable styles and components for LibGuides, such as buttons, card grids, callo
 
 Paste these into the guide's custom JS/CSS (once per guide), or at the top of a content box:
 
+To only import the CSS (for example, if you don't need accordions):
+```html
+<link rel="stylesheet" href="https://mdlutoronto.github.io/libguide-toolkit/css/libguide.css">
+```
+
+To import both CSS and JavaScript (for example, if you need accordions):
 ```html
 <link rel="stylesheet" href="https://mdlutoronto.github.io/libguide-toolkit/css/libguide.css">
 <script src="https://mdlutoronto.github.io/libguide-toolkit/js/accordion.js"></script>
