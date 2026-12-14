@@ -27,6 +27,6 @@ Choosing a colour? Use the [U of T brand colours](docs/brand-colours.md).
 
 ## For maintainers
 
-- [Making a change](docs/contributing.md): files, branches, steps and checks
+- [Making a change](CONTRIBUTING.md): files, branches, steps and checks
 - [Previewing a change](docs/previewing.md): the preview page, the Preview workflow, and testing in LibGuides
 - [Deploying and rolling back](docs/deploying.md)

@@ -1,6 +1,6 @@
 # Previewing a change
 
-For maintainers. See [Making a change](contributing.md) for the full workflow.
+For maintainers. See [Making a change](../CONTRIBUTING.md) for the full workflow.
 
 ## The preview page
 

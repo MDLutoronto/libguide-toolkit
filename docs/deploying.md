@@ -1,6 +1,6 @@
 # Deploying and rolling back
 
-For maintainers. GitHub Pages publishes the `stable` branch, so deploying means moving `stable` forward to `main` (see [Branches](contributing.md#branches)). Only deploy a commit whose [checks](contributing.md#checks) passed.
+For maintainers. GitHub Pages publishes the `stable` branch, so deploying means moving `stable` forward to `main` (see [Branches](../CONTRIBUTING.md#branches)). Only deploy a commit whose [checks](../CONTRIBUTING.md#checks) passed.
 
 ## Deploying
 
