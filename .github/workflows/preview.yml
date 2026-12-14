@@ -23,6 +23,18 @@ jobs:
         with:
           node-version: 24
 
+      - name: Check the preview page loads every CSS and JS file
+        run: |
+          shopt -s globstar nullglob
+          missing=0
+          for f in css/**/*.css js/**/*.js; do
+            if ! grep -qF "\"../$f\"" preview/index.html; then
+              echo "::error file=preview/index.html::$f is not loaded by preview/index.html. Add a <link> or <script> tag for it, and an example that uses it."
+              missing=1
+            fi
+          done
+          exit $missing
+
       - name: Install Chromium
         run: npx --yes "$PLAYWRIGHT" install --with-deps chromium
 

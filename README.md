@@ -53,7 +53,7 @@ Only deploy a commit whose checks passed. To run the CSS check locally (Node 24.
 
 `preview/index.html` loads the CSS and JS from the same folder tree, so it always shows your working copy. Open it in a browser to see your change. Once deployed, it's also live at <https://mdlutoronto.github.io/libguide-toolkit/preview/>.
 
-The **Preview** workflow runs when a pull request or a push to `main` changes `css/`, `js/` or `preview/`. You can also run it by hand from the **Actions** tab. It uploads a **theme-preview** artifact with the page, the CSS and JS, and full-page screenshots at desktop and phone widths. To see it, open the run, download the artifact from the link in its summary, unzip it, and open `preview/index.html`.
+The **Preview** workflow runs when a pull request or a push to `main` changes `css/`, `js/` or `preview/`. You can also run it by hand from the **Actions** tab. It fails if a file in `css/` or `js/` isn't linked from `preview/index.html`, so when you add a file, add its `<link>` or `<script>` tag and an example to the page. It uploads a **theme-preview** artifact with the page, the CSS and JS, and full-page screenshots at desktop and phone widths. To see it, open the run, download the artifact from the link in its summary, unzip it, and open `preview/index.html`.
 
 The preview page doesn't load LibGuides' own styles, so check the final look on a test page. GitHub Pages only publishes `stable`, so preview a branch inside LibGuides through [jsDelivr](https://www.jsdelivr.com/) using its commit ID:
 
