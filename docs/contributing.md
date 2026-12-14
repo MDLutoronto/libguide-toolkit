@@ -27,7 +27,7 @@ For maintainers. To use the components in a guide, see the [README](../README.md
 ## Steps
 
 1. Create a branch from `main` and make your change. If it adds a component or a file, or changes a component's markup, update `preview/index.html` too (see [Keeping the preview page up to date](previewing.md#keeping-the-preview-page-up-to-date)).
-2. Preview it (see [Previewing a change](previewing.md)).
+2. Preview it (see [Previewing a change](https://github.com/MDLutoronto/libguide-toolkit/blob/main/docs/previewing.md)).
 3. Open a pull request into `main` and merge it.
 4. Deploy it to `stable` (see [Deploying](deploying.md)).
 
