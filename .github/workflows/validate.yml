@@ -2,9 +2,10 @@ name: Validate
 
 on:
   pull_request:
+    paths: [css/**, js/**, preview/**,]
   push:
     branches: [main]
-
+    paths: [css/**, js/**, preview/**,]
 permissions:
   contents: read
 
