@@ -1,0 +1,53 @@
+name: Preview
+
+on:
+  pull_request:
+    paths: [css/**, js/**, preview/**, .github/workflows/preview.yml]
+  push:
+    branches: [main]
+    paths: [css/**, js/**, preview/**, .github/workflows/preview.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT: playwright@1.66.0
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Chromium
+        run: npx --yes "$PLAYWRIGHT" install --with-deps chromium
+
+      - name: Take screenshots
+        run: |
+          mkdir -p screenshots
+          url="file://$PWD/preview/index.html"
+          npx --yes "$PLAYWRIGHT" screenshot --full-page --viewport-size=1280,800 "$url" screenshots/desktop.png
+          npx --yes "$PLAYWRIGHT" screenshot --full-page --viewport-size=390,844 "$url" screenshots/mobile.png
+
+      - name: Upload preview
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: theme-preview
+          path: |
+            preview/
+            css/
+            js/
+            screenshots/
+
+      - name: Write summary
+        run: |
+          {
+            echo "### Theme preview"
+            echo "[Download theme-preview](${{ steps.upload.outputs.artifact-url }}), unzip it, then open \`preview/index.html\`."
+            echo "Screenshots of the page at desktop and phone widths are in \`screenshots/\`."
+          } >> "$GITHUB_STEP_SUMMARY"

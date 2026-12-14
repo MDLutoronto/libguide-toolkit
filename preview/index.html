@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>libguide-toolkit preview</title>
+    <!-- Relative paths, so this page always shows the CSS and JS from the same commit -->
+    <link rel="stylesheet" href="../css/libguide.css">
+    <script src="../js/accordion.js"></script>
+    <style>
+        /* Styles for this preview page only. They are not part of the toolkit. */
+        .pv-intro { color: #333; max-width: 750px; }
+        .pv-example { margin: 16px 0; }
+        .pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .pv-code summary { cursor: pointer; color: #007fa3; font-size: 14px; }
+        .pv-code pre { background: #f6f8fa; border: 1px solid #e0e0e0; padding: 12px; overflow-x: auto; font-size: 13px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <h1>libguide-toolkit preview</h1>
+    <p class="pv-intro">Every component in <code>css/libguide.css</code> and <code>js/accordion.js</code>, rendered with the files from this commit. Open <strong>HTML</strong> under an example to copy its markup. Hover a heading to see its # link.</p>
+
+    <h2 id="headings">Headings <a class="heading-anchor" href="#headings" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example">
+        <h2 id="sample-h2">Heading level 2 <a class="heading-anchor" href="#sample-h2" aria-label="Link to this section">#</a></h2>
+        <h3 id="sample-h3">Heading level 3 <a class="heading-anchor" href="#sample-h3" aria-label="Link to this section">#</a></h3>
+        <h4 id="sample-h4">Heading level 4 <a class="heading-anchor" href="#sample-h4" aria-label="Link to this section">#</a></h4>
+    </div>
+
+    <h2 id="buttons">Buttons <a class="heading-anchor" href="#buttons" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example pv-row">
+        <a class="primary-button" href="#buttons">Primary button</a>
+        <a class="link-button" href="#buttons">Link button</a>
+        <a class="tertiary-button" href="#buttons">Tertiary button</a>
+    </div>
+
+    <h2 id="resource-item">Resource item <a class="heading-anchor" href="#resource-item" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example">
+        <div class="resource-item">
+            <h5>Research Data Management Guide</h5>
+            <p class="resource-description">Plan, organize and share your research data, with templates for data management plans.</p>
+            <a class="link-button" href="#resource-item">Open the guide</a>
+            <p class="last-updated">Last updated: December 2026</p>
+        </div>
+    </div>
+
+    <h2 id="download-item">Download item <a class="heading-anchor" href="#download-item" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example">
+        <div class="download-item">
+            <h5>Data management plan template (DOCX)</h5>
+            <p class="download-description">A fillable template that follows the funder's data management plan questions.</p>
+            <a class="primary-button" href="#download-item">Download</a>
+        </div>
+    </div>
+
+    <h2 id="faq-accordion">FAQ accordion with direct links <a class="heading-anchor" href="#faq-accordion" aria-label="Link to this section">#</a></h2>
+    <p>Each question has its own # link. Opening that link opens the question.</p>
+    <div class="pv-example">
+        <div class="accordion-container">
+            <div class="accordion open" id="when-is-a-doi-assigned">
+                <div class="accordion-heading">
+                    <span class="accordion-title"><span id="when-is-a-doi-assigned-q">When is a DOI assigned?</span> <a class="heading-anchor" href="#when-is-a-doi-assigned" aria-label="Link to this question">#</a></span>
+                    <button class="accordion-header" type="button" aria-expanded="true" aria-controls="when-is-a-doi-assigned-a" aria-labelledby="when-is-a-doi-assigned-q"><span class="accordion-icon" aria-hidden="true"></span></button>
+                </div>
+                <div class="accordion-content" id="when-is-a-doi-assigned-a">
+                    <p>A DOI is assigned when you publish your dataset. Draft datasets do not have one yet.</p>
+                    <ul>
+                        <li><a href="#faq-accordion">How to publish a dataset</a></li>
+                        <li><a href="#faq-accordion">What a DOI is</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accordion" id="can-i-change-my-dataset">
+                <div class="accordion-heading">
+                    <span class="accordion-title"><span id="can-i-change-my-dataset-q">Can I change my dataset after it is published?</span> <a class="heading-anchor" href="#can-i-change-my-dataset" aria-label="Link to this question">#</a></span>
+                    <button class="accordion-header" type="button" aria-expanded="false" aria-controls="can-i-change-my-dataset-a" aria-labelledby="can-i-change-my-dataset-q"><span class="accordion-icon" aria-hidden="true"></span></button>
+                </div>
+                <div class="accordion-content" id="can-i-change-my-dataset-a">
+                    <p>Yes. Each change creates a new version, and the DOI always points to the latest one.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="basic-accordion">Basic accordion <a class="heading-anchor" href="#basic-accordion" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example">
+        <div class="accordion-container">
+            <div class="accordion">
+                <button class="accordion-header" type="button" aria-expanded="false" aria-controls="basic-a1">
+                    <span>Who can deposit data?</span>
+                    <span class="accordion-icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion-content" id="basic-a1">
+                    <p>Any U of T faculty member, staff member or student.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="horizontal-rules">Horizontal rules <a class="heading-anchor" href="#horizontal-rules" aria-label="Link to this section">#</a></h2>
+    <div class="pv-example">
+        <p>Text above <code>.hr-custom</code></p>
+        <hr class="hr-custom">
+        <p>Text above <code>.hr-custom.hr-pt-20</code></p>
+        <hr class="hr-custom hr-pt-20">
+        <p>Text below</p>
+    </div>
+</main>
+
+<script>
+    // Add a collapsible "HTML" block under each example with its markup, copied from the page itself
+    document.querySelectorAll('.pv-example').forEach(function (example) {
+        var lines = example.innerHTML.replace(/^\n+|\s+$/g, '').split('\n');
+        var indent = Math.min.apply(null, lines.filter(function (l) { return l.trim(); })
+            .map(function (l) { return l.match(/^ */)[0].length; }));
+        var details = document.createElement('details');
+        var summary = document.createElement('summary');
+        var pre = document.createElement('pre');
+        details.className = 'pv-code';
+        summary.textContent = 'HTML';
+        pre.textContent = lines.map(function (l) { return l.slice(indent); }).join('\n');
+        details.append(summary, pre);
+        example.after(details);
+    });
+</script>
+</body>
+</html>
