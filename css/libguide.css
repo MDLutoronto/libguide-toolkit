@@ -50,11 +50,11 @@ body {
 
 /* Primary Button Styling */
 .primary-button {
-    background-color: #007fa3;
+    background-color: #007894;
     color: #ffffff;
     font-family: Arial, sans-serif;
     padding: 12px 20px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -79,7 +79,7 @@ body {
     color: #1e3765;
     font-family: Arial, sans-serif;
     padding: 10px 15px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -93,7 +93,7 @@ body {
 
 .link-button:hover {
     background-color: #f0f8ff;
-    color: #007fa3;
+    color: #007894;
     border-color: #1e3765;
     text-decoration: none;
 }
@@ -104,7 +104,7 @@ body {
     color: #1e3765;
     font-family: Arial, sans-serif;
     padding: 10px 15px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -118,7 +118,7 @@ body {
 
 .tertiary-button:hover {
     background-color: #f0f8ff;
-    color: #007fa3;
+    color: #007894;
     border-color: #1e3765;
     text-decoration: none;
 }
@@ -171,6 +171,66 @@ body {
     margin-bottom: 15px;
     line-height: 1.4;
     color: #333;
+}
+
+/* Callout Styling: GitHub-style note, tip and warning boxes.
+   Each type sets three things:
+   --callout-colour: the left border and icon (3:1 or more on white)
+   --callout-title-colour: the title text (4.5:1 or more on white)
+   --callout-icon: the icon's shape
+   Icons are from GitHub Octicons (MIT licence, (c) GitHub, Inc.): https://github.com/primer/octicons */
+.callout {
+    margin: 0 0 16px;
+    padding: 8px 16px;
+    border-left: 4px solid var(--callout-colour);
+}
+
+.callout > :first-child {
+    margin-top: 0;
+}
+
+.callout > :last-child {
+    margin-bottom: 0;
+}
+
+.callout-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--callout-title-colour);
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* The icon is decorative: the title text names the callout type */
+.callout-title::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    background-color: var(--callout-colour);
+    mask: var(--callout-icon) no-repeat center / contain;
+}
+
+/* Note: Secondary Blue */
+.callout-note {
+    --callout-colour: #007894;
+    --callout-title-colour: #007894;
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z'/%3E%3C/svg%3E");
+}
+
+/* Tip: Teal border and icon; Dark Green title, because Teal text is too light (3.25:1) */
+.callout-tip {
+    --callout-colour: #00A189;
+    --callout-title-colour: #0D534D;
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z'/%3E%3C/svg%3E");
+}
+
+/* Warning: Warm Red border and icon; Black title, because Warm Red text is too light (4.23:1) */
+.callout-warning {
+    --callout-colour: #DC4633;
+    --callout-title-colour: #000000;
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'/%3E%3C/svg%3E");
 }
 
 /* Accordion Styling */
@@ -246,7 +306,7 @@ body {
 }
 
 .accordion-heading .accordion-header:focus-visible::after {
-    outline: 2px solid #007fa3;
+    outline: 2px solid #007894;
     outline-offset: -2px;
 }
 
@@ -326,7 +386,7 @@ h2 {
 /* Heading anchor link: shown on hover or keyboard focus */
 .heading-anchor {
     margin-left: 8px;
-    color: #007fa3;
+    color: #007894;
     font-weight: normal;
     text-decoration: none;
     opacity: 0;
@@ -353,6 +413,6 @@ h3 {
 }
 
 h4 {
-    color: #007fa3;
+    color: #007894;
     margin-top: 20px;
 }
