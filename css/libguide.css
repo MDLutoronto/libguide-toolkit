@@ -50,11 +50,11 @@ body {
 
 /* Primary Button Styling */
 .primary-button {
-    background-color: #007fa3;
+    background-color: #007894;
     color: #ffffff;
     font-family: Arial, sans-serif;
     padding: 12px 20px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -79,7 +79,7 @@ body {
     color: #1e3765;
     font-family: Arial, sans-serif;
     padding: 10px 15px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -93,7 +93,7 @@ body {
 
 .link-button:hover {
     background-color: #f0f8ff;
-    color: #007fa3;
+    color: #007894;
     border-color: #1e3765;
     text-decoration: none;
 }
@@ -104,7 +104,7 @@ body {
     color: #1e3765;
     font-family: Arial, sans-serif;
     padding: 10px 15px;
-    border: 1px solid #007fa3;
+    border: 1px solid #007894;
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -118,7 +118,7 @@ body {
 
 .tertiary-button:hover {
     background-color: #f0f8ff;
-    color: #007fa3;
+    color: #007894;
     border-color: #1e3765;
     text-decoration: none;
 }
@@ -246,7 +246,7 @@ body {
 }
 
 .accordion-heading .accordion-header:focus-visible::after {
-    outline: 2px solid #007fa3;
+    outline: 2px solid #007894;
     outline-offset: -2px;
 }
 
@@ -326,7 +326,7 @@ h2 {
 /* Heading anchor link: shown on hover or keyboard focus */
 .heading-anchor {
     margin-left: 8px;
-    color: #007fa3;
+    color: #007894;
     font-weight: normal;
     text-decoration: none;
     opacity: 0;
@@ -353,6 +353,6 @@ h3 {
 }
 
 h4 {
-    color: #007fa3;
+    color: #007894;
     margin-top: 20px;
 }
