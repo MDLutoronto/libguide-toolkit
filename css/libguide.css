@@ -48,8 +48,11 @@ body {
     height: auto
 }
 
-/* Primary Button Styling */
-.primary-button {
+/* Primary Button Styling.
+   Each button rule also names :visited, because LibGuides' Bootstrap 5 Look & Feel
+   colours visited links: without it a visited button's text turns purple, or vanishes on hover. */
+.primary-button,
+.primary-button:visited {
     background-color: #007894;
     color: #ffffff;
     font-family: Arial, sans-serif;
@@ -66,7 +69,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.primary-button:hover {
+.primary-button:hover,
+.primary-button:visited:hover {
     background-color: #1e3765;
     color: #ffffff;
     border-color: #1e3765;
@@ -74,7 +78,8 @@ body {
 }
 
 /* Secondary Button Styling */
-.link-button {
+.link-button,
+.link-button:visited {
     background-color: #ffffff;
     color: #1e3765;
     font-family: Arial, sans-serif;
@@ -91,7 +96,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.link-button:hover {
+.link-button:hover,
+.link-button:visited:hover {
     background-color: #f0f8ff;
     color: #007894;
     border-color: #1e3765;
@@ -99,7 +105,8 @@ body {
 }
 
 /* Tertiary Button Styling */
-.tertiary-button {
+.tertiary-button,
+.tertiary-button:visited {
     background-color: #ffffff;
     color: #1e3765;
     font-family: Arial, sans-serif;
@@ -116,7 +123,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.tertiary-button:hover {
+.tertiary-button:hover,
+.tertiary-button:visited:hover {
     background-color: #f0f8ff;
     color: #007894;
     border-color: #1e3765;
@@ -132,9 +140,15 @@ body {
     background-color: #fafafa;
 }
 
-.resource-item h5 {
+/* Item and card headings look the same at any level, h2 to h6,
+   so authors can pick the level that fits the page's outline.
+   font-weight is !important because the current LibGuides theme's site stylesheet
+   sets h1, h2, h3 { font-weight: 400 !important }. Only toolkit headings are affected. */
+.resource-item :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
     margin-bottom: 8px;
-    font-weight: bold;
+    padding-bottom: 0;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
 }
@@ -160,9 +174,11 @@ body {
     background-color: #E3F2FD;
 }
 
-.download-item h5 {
+.download-item :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
     margin-bottom: 8px;
-    font-weight: bold;
+    padding-bottom: 0;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
 }
@@ -207,9 +223,10 @@ body {
     align-self: flex-start;
 }
 
-.primary-grid-card h2 {
-    margin-bottom: 12px;
-    font-weight: bold;
+.primary-grid-card :is(h2, h3, h4, h5, h6) {
+    margin-bottom: 22px; /* the same space as before: a 12px margin plus the 10px padding that h2 adds */
+    padding-bottom: 0;
+    font-weight: bold !important;
     color: #ffffff;
     font-size: 18px;
     margin-top: 0;
@@ -229,7 +246,8 @@ body {
 }
 
 /* .primary-button turns U of T Blue on hover, the same as this card, so give it a white border */
-.primary-card-button:hover {
+.primary-card-button:hover,
+.primary-card-button:visited:hover {
     border-color: #ffffff;
 }
 
@@ -274,15 +292,11 @@ body {
     text-decoration: none;
 }
 
-.grid-card h3 {
-    margin-top: 0;
+.grid-card :is(h2, h3, h4, h5, h6),
+.grid-card-button :is(h2, h3, h4, h5, h6) {
     margin-bottom: 12px;
-}
-
-.grid-card h5,
-.grid-card-button h5 {
-    margin-bottom: 12px;
-    font-weight: bold;
+    padding-bottom: 0;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
     margin-top: 0;
@@ -379,20 +393,23 @@ body {
     --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'/%3E%3C/svg%3E");
 }
 
-/* Accordion Styling */
+/* Accordion Styling.
+   Every rule starts with .accordion-container, so accordions must sit inside one.
+   Bootstrap 5 also uses .accordion and .accordion-header, for LibGuides' own collapsible boxes:
+   the prefix keeps these rules off them. */
 .accordion-container {
     max-width: 750px;
     width: 100%;
 }
 
-.accordion {
+.accordion-container .accordion {
     border: 1px solid #ddd;
     border-radius: 5px;
     margin-bottom: 10px;
     overflow: hidden;
 }
 
-.accordion-header {
+.accordion-container .accordion-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -403,19 +420,20 @@ body {
     font-size: 16px;
     font-weight: bold;
     user-select: none;
+    margin: 0; /* the BS5 site custom CSS gives .accordion-header a 5px top margin */
     border: none;
     width: 100%;
     text-align: left;
     transition: background-color 0.2s ease;
 }
 
-.accordion-header:hover {
+.accordion-container .accordion-header:hover {
     background-color: #e8ecf0;
 }
 
 /* Accordion header row: question with its # link, then the +/- button.
    The button's ::after covers the whole row, so a click anywhere on it toggles. */
-.accordion-heading {
+.accordion-container .accordion-heading {
     position: relative;
     display: flex;
     align-items: center;
@@ -427,47 +445,47 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.accordion-heading:hover {
+.accordion-container .accordion-heading:hover {
     background-color: #e8ecf0;
 }
 
-.accordion-title {
+.accordion-container .accordion-title {
     flex: 1;
     padding: 15px 0;
 }
 
-.accordion-heading .accordion-header {
+.accordion-container .accordion-heading .accordion-header {
     width: auto;
     background-color: transparent;
 }
 
-.accordion-heading .accordion-header::after {
+.accordion-container .accordion-heading .accordion-header::after {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-.accordion-heading .accordion-header:focus-visible {
+.accordion-container .accordion-heading .accordion-header:focus-visible {
     outline: none;
 }
 
-.accordion-heading .accordion-header:focus-visible::after {
+.accordion-container .accordion-heading .accordion-header:focus-visible::after {
     outline: 2px solid #007894;
     outline-offset: -2px;
 }
 
-.accordion-heading .heading-anchor {
+.accordion-container .accordion-heading .heading-anchor {
     position: relative;
     z-index: 1;
 }
 
-.accordion-header h3 {
+.accordion-container .accordion-header h3 {
     margin: 0;
     font-weight: bold;
     font-size: 16px;
 }
 
-.accordion-icon {
+.accordion-container .accordion-icon {
     font-size: 18px;
     font-weight: bold;
     transition: transform 0.2s ease;
@@ -475,39 +493,39 @@ body {
     text-align: center;
 }
 
-.accordion-icon::before {
+.accordion-container .accordion-icon::before {
     content: "+";
 }
 
-.accordion-content {
+.accordion-container .accordion-content {
     padding: 20px;
     border-top: 1px solid #ddd;
     background-color: #fff;
     display: none;
 }
 
-.accordion.open .accordion-content {
+.accordion-container .accordion.open .accordion-content {
     display: block;
 }
 
-.accordion.open .accordion-icon::before {
+.accordion-container .accordion.open .accordion-icon::before {
     content: "-";
 }
 
-.accordion-content ul {
+.accordion-container .accordion-content ul {
     margin: 10px 0;
     padding-left: 20px;
 }
 
-.accordion-content li {
+.accordion-container .accordion-content li {
     margin-bottom: 8px;
 }
 
-.accordion-content a {
+.accordion-container .accordion-content a {
     text-decoration: none;
 }
 
-.accordion-content a:hover {
+.accordion-container .accordion-content a:hover {
     text-decoration: underline;
 }
 
@@ -530,7 +548,8 @@ h2 {
 }
 
 /* Heading anchor link: shown on hover or keyboard focus */
-.heading-anchor {
+.heading-anchor,
+.heading-anchor:visited {
     margin-left: 8px;
     color: #007894;
     font-weight: normal;
@@ -569,9 +588,9 @@ h4 {
     .link-button,
     .tertiary-button,
     .grid-card-button,
-    .accordion-header,
-    .accordion-heading,
-    .accordion-icon {
+    .accordion-container .accordion-header,
+    .accordion-container .accordion-heading,
+    .accordion-container .accordion-icon {
         transition: none;
     }
 }
