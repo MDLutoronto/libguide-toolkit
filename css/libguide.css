@@ -133,12 +133,14 @@ body {
 }
 
 /* Item and card headings look the same at any level, h2 to h6,
-   so authors can pick the level that fits the page's outline */
+   so authors can pick the level that fits the page's outline.
+   font-weight is !important because the current LibGuides theme's site stylesheet
+   sets h1, h2, h3 { font-weight: 400 !important }. Only toolkit headings are affected. */
 .resource-item :is(h2, h3, h4, h5, h6) {
     margin-top: 0;
     margin-bottom: 8px;
     padding-bottom: 0;
-    font-weight: bold;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
 }
@@ -168,7 +170,7 @@ body {
     margin-top: 0;
     margin-bottom: 8px;
     padding-bottom: 0;
-    font-weight: bold;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
 }
@@ -216,7 +218,7 @@ body {
 .primary-grid-card :is(h2, h3, h4, h5, h6) {
     margin-bottom: 22px; /* the same space as before: a 12px margin plus the 10px padding that h2 adds */
     padding-bottom: 0;
-    font-weight: bold;
+    font-weight: bold !important;
     color: #ffffff;
     font-size: 18px;
     margin-top: 0;
@@ -285,7 +287,7 @@ body {
 .grid-card-button :is(h2, h3, h4, h5, h6) {
     margin-bottom: 12px;
     padding-bottom: 0;
-    font-weight: bold;
+    font-weight: bold !important;
     color: #1e3765;
     font-size: 16px;
     margin-top: 0;
