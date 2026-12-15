@@ -7,7 +7,7 @@ For maintainers. To use the components in a guide, see the [README](README.md).
 | File | What it does |
 |---|---|
 | `css/libguide.css` | Shared styles: buttons, resource items, card grids, callouts, accordions, headings and heading anchor links |
-| `js/accordion.js` | Opens and closes `.accordion` sections when their `.accordion-header` is clicked |
+| `js/accordion.js` | Opens and closes `.accordion` sections inside an `.accordion-container` when their `.accordion-header` is clicked |
 | `preview/index.html` | A page showing every component, with its HTML to copy. When you add a component, add an example here. |
 | `docs/` | The other maintainer guides, and [`brand-colours.md`](docs/brand-colours.md): the U of T brand palette and its usage rules, with a link to the source. Check it before choosing a colour. |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are, without a Jekyll build. Keep it. |
