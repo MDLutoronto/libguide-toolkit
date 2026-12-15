@@ -132,8 +132,12 @@ body {
     background-color: #fafafa;
 }
 
-.resource-item h5 {
+/* Item and card headings look the same at any level, h2 to h6,
+   so authors can pick the level that fits the page's outline */
+.resource-item :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
     margin-bottom: 8px;
+    padding-bottom: 0;
     font-weight: bold;
     color: #1e3765;
     font-size: 16px;
@@ -160,8 +164,10 @@ body {
     background-color: #E3F2FD;
 }
 
-.download-item h5 {
+.download-item :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
     margin-bottom: 8px;
+    padding-bottom: 0;
     font-weight: bold;
     color: #1e3765;
     font-size: 16px;
@@ -207,8 +213,9 @@ body {
     align-self: flex-start;
 }
 
-.primary-grid-card h2 {
-    margin-bottom: 12px;
+.primary-grid-card :is(h2, h3, h4, h5, h6) {
+    margin-bottom: 22px; /* the same space as before: a 12px margin plus the 10px padding that h2 adds */
+    padding-bottom: 0;
     font-weight: bold;
     color: #ffffff;
     font-size: 18px;
@@ -274,14 +281,10 @@ body {
     text-decoration: none;
 }
 
-.grid-card h3 {
-    margin-top: 0;
+.grid-card :is(h2, h3, h4, h5, h6),
+.grid-card-button :is(h2, h3, h4, h5, h6) {
     margin-bottom: 12px;
-}
-
-.grid-card h5,
-.grid-card-button h5 {
-    margin-bottom: 12px;
+    padding-bottom: 0;
     font-weight: bold;
     color: #1e3765;
     font-size: 16px;
