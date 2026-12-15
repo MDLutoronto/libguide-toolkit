@@ -48,8 +48,11 @@ body {
     height: auto
 }
 
-/* Primary Button Styling */
-.primary-button {
+/* Primary Button Styling.
+   Each button rule also names :visited, because LibGuides' Bootstrap 5 Look & Feel
+   colours visited links: without it a visited button's text turns purple, or vanishes on hover. */
+.primary-button,
+.primary-button:visited {
     background-color: #007894;
     color: #ffffff;
     font-family: Arial, sans-serif;
@@ -66,7 +69,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.primary-button:hover {
+.primary-button:hover,
+.primary-button:visited:hover {
     background-color: #1e3765;
     color: #ffffff;
     border-color: #1e3765;
@@ -74,7 +78,8 @@ body {
 }
 
 /* Secondary Button Styling */
-.link-button {
+.link-button,
+.link-button:visited {
     background-color: #ffffff;
     color: #1e3765;
     font-family: Arial, sans-serif;
@@ -91,7 +96,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.link-button:hover {
+.link-button:hover,
+.link-button:visited:hover {
     background-color: #f0f8ff;
     color: #007894;
     border-color: #1e3765;
@@ -99,7 +105,8 @@ body {
 }
 
 /* Tertiary Button Styling */
-.tertiary-button {
+.tertiary-button,
+.tertiary-button:visited {
     background-color: #ffffff;
     color: #1e3765;
     font-family: Arial, sans-serif;
@@ -116,7 +123,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.tertiary-button:hover {
+.tertiary-button:hover,
+.tertiary-button:visited:hover {
     background-color: #f0f8ff;
     color: #007894;
     border-color: #1e3765;
@@ -238,7 +246,8 @@ body {
 }
 
 /* .primary-button turns U of T Blue on hover, the same as this card, so give it a white border */
-.primary-card-button:hover {
+.primary-card-button:hover,
+.primary-card-button:visited:hover {
     border-color: #ffffff;
 }
 
@@ -535,7 +544,8 @@ h2 {
 }
 
 /* Heading anchor link: shown on hover or keyboard focus */
-.heading-anchor {
+.heading-anchor,
+.heading-anchor:visited {
     margin-left: 8px;
     color: #007894;
     font-weight: normal;
